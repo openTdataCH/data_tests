@@ -61,6 +61,8 @@ def get_ojp20_tr_first_tfs_enabled_train_leg(config: dict, origin_ref: str, dest
     try:
         status, size, ojpdict = ojp20_triprequest(origin_ref, destin_ref, return_as='dict', time_ahead_h=time_ahead_h)
         trips = ojpdict['OJP']['OJPResponse']['siri:ServiceDelivery']['OJPTripDelivery']['TripResult']
+        if not type(trips) == list:
+            trips = [trips]
         for trip in trips:
             legs = trip['Trip']['Leg']
             if type(legs) is dict:
